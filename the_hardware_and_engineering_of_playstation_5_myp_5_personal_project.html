@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hardware and Engineering of PlayStation 5 — MYP 5 Personal Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            psblue: '#0070d1',
+            pscyan: '#00a8e8',
+            surface: '#0b0f17',
+            card: '#131a26',
+            card2: '#1a2434'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #e5e7eb;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-psblue selection:text-white">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-surface/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
+      <a href="#overview" class="flex items-center gap-2.5 font-semibold text-white">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-psblue text-xs font-bold text-white">PS5</span>
+        <span>PS5 Engineering</span>
+        <span class="hidden rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-300 sm:inline">MYP 5 Personal Project</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm text-slate-300">
+        <a href="#overview" class="hover:text-white">Overview</a>
+        <a href="#cooling" class="hover:text-white">Cooling</a>
+        <a href="#storage" class="hover:text-white">Storage</a>
+        <a href="#power" class="hover:text-white">Power</a>
+        <a href="#comparison" class="hover:text-white">PS4 vs. PS5</a>
+        <a href="#quiz" class="rounded-md bg-psblue px-3 py-1.5 font-medium text-white hover:bg-blue-600">Take Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-20 px-4 py-12">
+    <!-- Hero / Overview -->
+    <section id="overview" class="space-y-8">
+      <div class="space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-pscyan">
+          MYP 5 Personal Project • Hardware Breakdown
+        </p>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          The Hardware and Engineering of PlayStation 5
+        </h1>
+        <p class="max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          When Sony started designing the PS5, they didn't just drop faster chips into the old PS4 shell. Players had spent years complaining about consoles sounding like jet engines, sitting through long loading screens, and losing frame rates when the system got too hot. To actually fix those problems, Sony redesigned the cooling, storage, and power systems from the ground up.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#cooling" class="rounded-lg bg-psblue px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-600">
+            Explore the Hardware
+          </a>
+          <a href="#quiz" class="rounded-lg border border-slate-700 bg-card px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-card2">
+            Take the 4-Question Quiz
+          </a>
+        </div>
+      </div>
+
+      <!-- System Cards -->
+      <div class="space-y-3 pt-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">
+          Core Architecture Upgrades • Select a System
+        </h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          <a href="#cooling" class="group rounded-xl border border-slate-800 bg-card p-5 transition hover:border-pscyan">
+            <div class="text-xs font-bold text-pscyan">SYSTEM 01</div>
+            <h3 class="mt-1 text-lg font-bold text-white group-hover:text-pscyan">Liquid Metal &amp; 120mm Fan</h3>
+            <p class="mt-2 text-sm text-slate-300">
+              Swaps out standard thermal paste for liquid metal and pairs it with a wide double-sided fan so the console stays quiet under heavy load.
+            </p>
+            <p class="mt-3 text-xs font-medium text-amber-300">Fixes: High fan RPM and noise</p>
+          </a>
+
+          <a href="#storage" class="group rounded-xl border border-slate-800 bg-card p-5 transition hover:border-pscyan">
+            <div class="text-xs font-bold text-pscyan">SYSTEM 02</div>
+            <h3 class="mt-1 text-lg font-bold text-white group-hover:text-pscyan">Custom PCIe 4.0 SSD</h3>
+            <p class="mt-2 text-sm text-slate-300">
+              Combines a 12-channel flash controller with a dedicated Kraken decompression chip to push game data at 8 to 9 GB/s.
+            </p>
+            <p class="mt-3 text-xs font-medium text-amber-300">Fixes: Long loading screens</p>
+          </a>
+
+          <a href="#power" class="group rounded-xl border border-slate-800 bg-card p-5 transition hover:border-pscyan">
+            <div class="text-xs font-bold text-pscyan">SYSTEM 03</div>
+            <h3 class="mt-1 text-lg font-bold text-white group-hover:text-pscyan">AMD SmartShift Power</h3>
+            <p class="mt-2 text-sm text-slate-300">
+              Moves electrical power back and forth between the CPU and GPU in real time inside a set heat limit so frame rates don't dip.
+            </p>
+            <p class="mt-3 text-xs font-medium text-amber-300">Fixes: Overheating and throttling</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Cooling & Airflow -->
+    <section id="cooling" class="space-y-6 border-t border-slate-800 pt-12">
+      <div class="space-y-3">
+        <div class="text-xs font-bold uppercase tracking-widest text-pscyan">01 / Cooling &amp; Airflow</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">Liquid Metal Cooling and Double-Sided Fan</h2>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          On the PS4, Sony put regular thermal paste between the main processor (APU) and the copper heatsink. After a couple of years of heavy gaming, that paste often dried up and trapped heat, forcing the small single-sided fan to spin near max speed just to keep up.
+        </p>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          To avoid that on the PS5, Sony spent over two years testing liquid metal instead. Liquid metal pulls heat off the processor way faster than paste and won't dry out over time. The catch is that liquid metal conducts electricity, meaning even a tiny leak onto the motherboard would short-circuit the console. Sony solved this by sealing a tight sponge barrier and clamp around the APU so the liquid stays put even if you stand the PS5 upright.
+        </p>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          From there, heat moves into a massive copper and aluminum heatsink cooled by a 120mm fan that pulls air in from both sides of the case. Because the blades are wide and draw from two intakes at once, the fan doesn't have to spin nearly as fast to move plenty of air. Sony also built two dust-catcher holes right into the body so you can vacuum dust out without breaking the warranty seal.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-slate-800 bg-card p-4">
+          <h3 class="font-semibold text-white">Liquid Metal TIM</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Pulls heat away from the APU much faster than standard paste and doesn't dry out after years of use.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-card p-4">
+          <h3 class="font-semibold text-white">Sponge Seal Barrier</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Locks the conductive liquid metal around the chip so nothing leaks onto the motherboard.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-card p-4">
+          <h3 class="font-semibold text-white">120mm Dual Fan</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Draws cool air from both sides of the console, keeping airflow high at much lower fan speeds.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cooling Simulation -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-pscyan">Interactive Simulation</span>
+            <h3 class="text-xl font-bold text-white">Heat &amp; Fan Noise Comparison</h3>
+          </div>
+          <div class="inline-flex rounded-lg border border-slate-700 bg-surface p-1 text-xs font-medium">
+            <button id="btn-sim-ps5" type="button" class="rounded-md bg-psblue px-3 py-1.5 text-white">
+              PS5 (Liquid Metal)
+            </button>
+            <button id="btn-sim-ps4" type="button" class="rounded-md px-3 py-1.5 text-slate-300 hover:text-white">
+              PS4 (Thermal Paste)
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span class="text-slate-300">Game Graphics Load: <strong id="load-label" class="text-white">100% (Heavy 4K Game)</strong></span>
+          <div class="flex gap-2">
+            <button type="button" data-load="20" class="load-btn rounded border border-slate-700 bg-surface px-2.5 py-1 text-xs text-slate-300 hover:border-pscyan">20% Idle / Menu</button>
+            <button type="button" data-load="60" class="load-btn rounded border border-slate-700 bg-surface px-2.5 py-1 text-xs text-slate-300 hover:border-pscyan">60% Standard Play</button>
+            <button type="button" data-load="100" class="load-btn rounded border border-pscyan bg-psblue/20 px-2.5 py-1 text-xs font-semibold text-white">100% Peak Load</button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl bg-surface p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">Main Chip Temperature</div>
+            <div id="stat-temp" class="mt-1 text-2xl font-bold text-white">64°C</div>
+            <div id="stat-temp-sub" class="text-xs text-emerald-400">Cool &amp; Safe</div>
+          </div>
+          <div class="rounded-xl bg-surface p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">Cooling Fan Spin Speed</div>
+            <div id="stat-rpm" class="mt-1 text-2xl font-bold text-white">1,550 RPM</div>
+            <div id="stat-rpm-sub" class="text-xs text-slate-400">Dual-intake airflow</div>
+          </div>
+          <div class="rounded-xl bg-surface p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">Measured Fan Noise</div>
+            <div id="stat-db" class="mt-1 text-2xl font-bold text-white">39 dB</div>
+            <div id="stat-db-sub" class="text-xs text-emerald-400">Low Whisper</div>
+          </div>
+        </div>
+
+        <p id="cooling-caption" class="text-sm text-slate-300">
+          At full load, liquid metal moves heat off the APU quickly enough that the 120mm dual-intake fan only needs to spin at roughly 1,550 RPM (39 dB).
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 / Storage & Decompression -->
+    <section id="storage" class="space-y-6 border-t border-slate-800 pt-12">
+      <div class="space-y-3">
+        <div class="text-xs font-bold uppercase tracking-widest text-pscyan">02 / Storage &amp; Decompression</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">Custom PCIe 4.0 SSD and Kraken Chip</h2>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          The PS4 used a mechanical 5400 RPM hard drive, where a physical read arm had to move across spinning discs to find game files. That topped out at around 100 MB/s (0.1 GB/s), which is why developers had to hide loading times behind slow elevator rides, narrow gaps to squeeze through, or 30-second loading screens.
+        </p>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          Instead of a spinning drive, the PS5 uses a custom 825 GB PCIe 4.0 SSD soldered directly onto the motherboard. Most standard PC NVMe drives use 4 or 8 flash channels, but Sony built a 12-channel controller that reads raw compressed data at 5.5 GB/s.
+        </p>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          Because modern games pack files tightly to save space, forcing the main CPU to unpack 5.5 GB every second would waste power needed for actual gameplay. Sony solved this by adding a dedicated Kraken hardware decompression chip. It unpacks assets automatically at 8 to 9 GB/s, saving the work of roughly nine Zen 2 CPU cores so worlds load almost instantly.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">How Data Moves from SSD to Screen</h3>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-slate-800 bg-card p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-psblue text-xs font-bold text-white">1</span>
+            <h4 class="mt-2 font-semibold text-white">Flash Memory</h4>
+            <p class="mt-1 text-sm text-slate-300">12 channels pull compressed game files off the SSD at 5.5 GB/s.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-card p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-psblue text-xs font-bold text-white">2</span>
+            <h4 class="mt-2 font-semibold text-white">Kraken Block</h4>
+            <p class="mt-1 text-sm text-slate-300">The dedicated hardware chip unpacks those files on the fly at 8 to 9 GB/s.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-card p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-psblue text-xs font-bold text-white">3</span>
+            <h4 class="mt-2 font-semibold text-white">CPU Bypass</h4>
+            <p class="mt-1 text-sm text-slate-300">Your main Zen 2 cores don't get bogged down unpacking data and stay focused on gameplay.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-card p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-psblue text-xs font-bold text-white">4</span>
+            <h4 class="mt-2 font-semibold text-white">16 GB GDDR6 RAM</h4>
+            <p class="mt-1 text-sm text-slate-300">Unpacked textures go straight into unified memory ready for the GPU.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 GB Load Race -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 space-y-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-pscyan">Interactive Speed Test</span>
+          <h3 class="text-xl font-bold text-white">10 GB Level Load Race: PS4 vs. PS5</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Start the simulation to compare how long it takes the PS4 hard drive (~0.1 GB/s) and the PS5 custom SSD with Kraken decompression (~8.5 GB/s unpacked) to load a 10 GB open-world level.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-xl bg-surface p-4 border border-slate-800 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2 text-sm">
+              <span class="font-semibold text-white">PS4 5400 RPM Hard Drive <span class="text-xs font-normal text-slate-400">(Speed: ~0.1 GB/s)</span></span>
+              <span id="ps4-race-status" class="font-mono text-xs text-slate-300">Ready • 0.0s • 0.0 / 10.0 GB</span>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-slate-800">
+              <div id="ps4-race-bar" class="h-full w-0 bg-amber-400 transition-all duration-150"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-surface p-4 border border-slate-800 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2 text-sm">
+              <span class="font-semibold text-white">PS5 Custom SSD + Kraken Chip <span class="text-xs font-normal text-pscyan">(Speed: ~8.5 GB/s Unpacked)</span></span>
+              <span id="ps5-race-status" class="font-mono text-xs text-slate-300">Ready • 0.0s • 0.0 / 10.0 GB</span>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-slate-800">
+              <div id="ps5-race-bar" class="h-full w-0 bg-pscyan transition-all duration-150"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-start-race" type="button" class="rounded-lg bg-psblue px-4 py-2 text-sm font-semibold text-white hover:bg-blue-600">
+            Start 10 GB Load Race
+          </button>
+          <button id="btn-reset-race" type="button" class="rounded-lg border border-slate-700 bg-surface px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white">
+            Reset
+          </button>
+          <span class="text-xs text-slate-400">Note: Timer runs in real-time seconds (100s total for PS4 vs. ~1.2s for PS5).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Power Management -->
+    <section id="power" class="space-y-6 border-t border-slate-800 pt-12">
+      <div class="space-y-3">
+        <div class="text-xs font-bold uppercase tracking-widest text-pscyan">03 / Power Management</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">AMD SmartShift Power Routing</h2>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          Older consoles ran their CPU and GPU on fixed power budgets. Even during a quiet scene with almost no NPCs on screen, the PS4 still sent fixed power to the CPU while the GPU did all the heavy lifting for lighting and shadows. In a warm room, running fixed power limits could also push chip temperatures over the edge and trigger sudden frame drops.
+        </p>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          Inside the PS5, the 8-core AMD Zen 2 CPU and RDNA 2 GPU share one combined power pool controlled by AMD SmartShift. SmartShift checks what the game is doing thousands of times every second and shifts spare power from whichever chip is idling over to the one working harder.
+        </p>
+        <p class="max-w-4xl leading-relaxed text-slate-300">
+          Because Sony locked the whole console under one constant power and thermal ceiling, total heat output never spikes out of nowhere. The fan and heatsink always know the exact maximum heat they have to clear, keeping boost clocks steady no matter how warm your room gets.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl border border-slate-800 bg-card p-5">
+          <div class="text-xs font-bold uppercase text-pscyan">Up to 3.5 GHz</div>
+          <h3 class="mt-1 text-lg font-bold text-white">8-Core Zen 2 CPU</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Gets extra power during heavy physics calculations or crowded enemy fights.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-card p-5">
+          <div class="text-xs font-bold uppercase text-pscyan">Up to 2.23 GHz</div>
+          <h3 class="mt-1 text-lg font-bold text-white">RDNA 2 GPU</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Gets extra power when rendering sharp 4K textures and ray-traced reflections.
+          </p>
+        </div>
+      </div>
+
+      <!-- Scene Power Switcher -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-pscyan">Interactive Simulation</span>
+            <h3 class="text-xl font-bold text-white">Scene Power Switcher • Steady Thermal Cap</h3>
+          </div>
+          <div class="inline-flex rounded-lg border border-slate-700 bg-surface p-1 text-xs font-medium">
+            <button id="btn-scene-scenic" type="button" class="rounded-md bg-psblue px-3 py-1.5 text-white">
+              4K Scenic View
+            </button>
+            <button id="btn-scene-battle" type="button" class="rounded-md px-3 py-1.5 text-slate-300 hover:text-white">
+              100-Enemy Battle
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl bg-surface p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">CPU Power &amp; Clock Speed</div>
+            <div id="cpu-power-val" class="mt-1 text-xl font-bold text-white">28% Power • 3.15 GHz</div>
+          </div>
+          <div class="rounded-xl bg-surface p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">GPU Power &amp; Clock Speed</div>
+            <div id="gpu-power-val" class="mt-1 text-xl font-bold text-white">72% Power • 2.23 GHz</div>
+          </div>
+          <div class="rounded-xl bg-surface p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">Total Power &amp; Thermal Budget</div>
+            <div class="mt-1 text-xl font-bold text-emerald-400">100% Constant (No Spikes)</div>
+          </div>
+        </div>
+
+        <p id="scene-caption" class="text-sm text-slate-300">
+          Rendering 4K scenery and ray-traced lighting puts most of the pressure on graphics, so SmartShift sends 72% of the shared power budget to hold the GPU at 2.23 GHz.
+        </p>
+      </div>
+    </section>
+
+    <!-- PS4 vs PS5 Comparison -->
+    <section id="comparison" class="space-y-6 border-t border-slate-800 pt-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-pscyan">Hardware Breakdown</span>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">PS4 vs. PS5 Component Comparison</h2>
+          <p class="mt-1 text-sm text-slate-300">
+            Switch between display modes or filter by hardware subsystem to compare the PlayStation 4 architecture with the PlayStation 5 upgrades.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn rounded-lg bg-psblue px-3 py-1.5 text-xs font-semibold text-white">All Parts</button>
+          <button type="button" data-filter="cooling" class="filter-btn rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white">Cooling</button>
+          <button type="button" data-filter="storage" class="filter-btn rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white">Storage</button>
+          <button type="button" data-filter="power" class="filter-btn rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white">Power &amp; Performance</button>
+        </div>
+      </div>
+
+      <div id="comparison-list" class="grid gap-4 md:grid-cols-2">
+        <!-- 1 -->
+        <article data-category="cooling" class="comp-card rounded-xl border border-slate-800 bg-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase text-pscyan">Cooling</span>
+            <span class="text-xs text-slate-400">Thermal Interface</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg bg-surface p-3 border border-slate-800/80">
+              <div class="text-xs font-semibold text-slate-400">PlayStation 4</div>
+              <div class="mt-1 font-medium text-white">Standard Thermal Paste</div>
+              <p class="mt-1 text-xs text-slate-300">Transfers heat slowly and dries out after a few years, trapping heat on the chip.</p>
+            </div>
+            <div class="rounded-lg bg-surface p-3 border border-psblue/40">
+              <div class="text-xs font-semibold text-pscyan">PlayStation 5</div>
+              <div class="mt-1 font-medium text-white">Liquid Metal with Sponge Seal</div>
+              <p class="mt-1 text-xs text-slate-300">Liquid metal sealed around the APU moves heat off the silicon rapidly without drying out.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-white">Why it matters:</strong> Processor temperatures stay low and consistent even after years of daily gaming.</p>
+        </article>
+
+        <!-- 2 -->
+        <article data-category="cooling" class="comp-card rounded-xl border border-slate-800 bg-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase text-pscyan">Cooling</span>
+            <span class="text-xs text-slate-400">Cooling Fan &amp; Acoustic Level</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg bg-surface p-3 border border-slate-800/80">
+              <div class="text-xs font-semibold text-slate-400">PlayStation 4</div>
+              <div class="mt-1 font-medium text-white">Small Single-Sided Fan (~55–62 dB)</div>
+              <p class="mt-1 text-xs text-slate-300">Spins up to 4,400 RPM through a tight heatsink, hitting roughly 55–62 dB.</p>
+            </div>
+            <div class="rounded-lg bg-surface p-3 border border-psblue/40">
+              <div class="text-xs font-semibold text-pscyan">PlayStation 5</div>
+              <div class="mt-1 font-medium text-white">120mm Dual-Intake Fan (~39 dB)</div>
+              <p class="mt-1 text-xs text-slate-300">Pulls air from both sides at around 1,550 RPM (~39 dB).</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-white">What you hear:</strong> The console stays near a whisper under heavy load, plus you can vacuum dust out through built-in ports.</p>
+        </article>
+
+        <!-- 3 -->
+        <article data-category="storage" class="comp-card rounded-xl border border-slate-800 bg-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase text-pscyan">Storage</span>
+            <span class="text-xs text-slate-400">Storage Drive &amp; Read Speed</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg bg-surface p-3 border border-slate-800/80">
+              <div class="text-xs font-semibold text-slate-400">PlayStation 4</div>
+              <div class="mt-1 font-medium text-white">5400 RPM Mechanical HDD (~0.1 GB/s)</div>
+              <p class="mt-1 text-xs text-slate-300">Relies on moving read arms, leading to 20–40 second loading screens.</p>
+            </div>
+            <div class="rounded-lg bg-surface p-3 border border-psblue/40">
+              <div class="text-xs font-semibold text-pscyan">PlayStation 5</div>
+              <div class="mt-1 font-medium text-white">Custom 12-Channel PCIe 4.0 SSD (5.5 GB/s)</div>
+              <p class="mt-1 text-xs text-slate-300">Has zero moving parts and reads data over 50x faster.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-white">In real gameplay:</strong> Typical level loads drop from half a minute down to about 1 or 2 seconds.</p>
+        </article>
+
+        <!-- 4 -->
+        <article data-category="storage" class="comp-card rounded-xl border border-slate-800 bg-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase text-pscyan">Storage</span>
+            <span class="text-xs text-slate-400">Data Decompression</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg bg-surface p-3 border border-slate-800/80">
+              <div class="text-xs font-semibold text-slate-400">PlayStation 4</div>
+              <div class="mt-1 font-medium text-white">Handled by Main CPU Cores</div>
+              <p class="mt-1 text-xs text-slate-300">The main CPU had to unpack compressed game files itself, taking resources away from gameplay.</p>
+            </div>
+            <div class="rounded-lg bg-surface p-3 border border-psblue/40">
+              <div class="text-xs font-semibold text-pscyan">PlayStation 5</div>
+              <div class="mt-1 font-medium text-white">Dedicated Kraken Hardware Block (8–9 GB/s)</div>
+              <p class="mt-1 text-xs text-slate-300">Unpacks compressed assets automatically at 8–9 GB/s.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-white">Performance gain:</strong> Frees up the equivalent of roughly nine Zen 2 CPU cores for game logic and physics.</p>
+        </article>
+
+        <!-- 5 -->
+        <article data-category="power" class="comp-card rounded-xl border border-slate-800 bg-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase text-pscyan">Power &amp; Performance</span>
+            <span class="text-xs text-slate-400">Power Delivery &amp; Clock Behavior</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg bg-surface p-3 border border-slate-800/80">
+              <div class="text-xs font-semibold text-slate-400">PlayStation 4</div>
+              <div class="mt-1 font-medium text-white">Fixed Clock Speeds</div>
+              <p class="mt-1 text-xs text-slate-300">Fixed power and clock behavior risked overheating and frame drops during demanding scenes in warm rooms.</p>
+            </div>
+            <div class="rounded-lg bg-surface p-3 border border-psblue/40">
+              <div class="text-xs font-semibold text-pscyan">PlayStation 5</div>
+              <div class="mt-1 font-medium text-white">AMD SmartShift Dynamic Routing</div>
+              <p class="mt-1 text-xs text-slate-300">Shifts shared power dynamically between CPU (up to 3.5 GHz) and GPU (up to 2.23 GHz) under a strict heat limit.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-white">Stability:</strong> Heat output stays predictable, preventing sudden thermal throttling mid-game.</p>
+        </article>
+
+        <!-- 6 -->
+        <article data-category="power" class="comp-card rounded-xl border border-slate-800 bg-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase text-pscyan">Power &amp; Performance</span>
+            <span class="text-xs text-slate-400">GPU Compute &amp; Unified Memory</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div class="rounded-lg bg-surface p-3 border border-slate-800/80">
+              <div class="text-xs font-semibold text-slate-400">PlayStation 4</div>
+              <div class="mt-1 font-medium text-white">1.84 TFLOPS GPU • 8 GB GDDR5</div>
+              <p class="mt-1 text-xs text-slate-300">Built around 1080p gaming without ray-tracing hardware.</p>
+            </div>
+            <div class="rounded-lg bg-surface p-3 border border-psblue/40">
+              <div class="text-xs font-semibold text-pscyan">PlayStation 5</div>
+              <div class="mt-1 font-medium text-white">10.3 TFLOPS RDNA 2 GPU • 16 GB GDDR6</div>
+              <p class="mt-1 text-xs text-slate-300">16 GB GDDR6 (448 GB/s bandwidth) with dedicated ray tracing.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-white">Visual jump:</strong> Over 5x the graphics compute power, unlocking 4K output, ray-traced lighting, and 60–120 FPS modes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="space-y-6 border-t border-slate-800 pt-12">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-pscyan">Pre / Post Visit Assessment</span>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">4-Question Knowledge Check</h2>
+          <p class="mt-1 text-sm text-slate-300">
+            Select 1. Pre-Visit Quiz before exploring the page, then switch to 2. Post-Visit Quiz afterward to compare your understanding of the PS5 hardware upgrades.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="mode-pre" type="button" class="rounded-lg bg-psblue px-3 py-1.5 text-xs font-semibold text-white">1. Pre-Visit Quiz</button>
+          <button id="mode-post" type="button" class="rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white">2. Post-Visit Quiz</button>
+          <button id="btn-reset-quiz" type="button" class="rounded-lg border border-slate-700 bg-surface px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white">Reset Quiz</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-800 bg-card p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm text-slate-300">
+          Active Mode: <strong id="quiz-mode-label" class="text-white">Pre-Visit Quiz</strong>
+        </div>
+        <div class="text-sm font-semibold text-pscyan">
+          Score: <span id="quiz-score-display">0 / 4 (0%)</span>
+        </div>
+      </div>
+
+      <div id="quiz-questions" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <footer class="mt-20 border-t border-slate-800 bg-card py-8 text-center text-sm text-slate-400">
+    <div class="mx-auto max-w-6xl px-4 space-y-1">
+      <p class="font-semibold text-white">The Hardware and Engineering of PlayStation 5</p>
+      <p>Hadi Karbelkar • MYP 5 Personal Project • Supervisor: Mr. Elias Abou Naccoul</p>
+      <p class="text-xs text-slate-500">Interactive Hardware Study • HTML, Tailwind CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Cooling Simulation
+    let simConsole = 'ps5';
+    let simLoad = 100;
+
+    const coolingData = {
+      ps5: {
+        20: { temp: '42°C', tSub: 'Cool & Quiet', rpm: '950 RPM', rSub: 'Low dual-intake spin', db: '28 dB', dSub: 'Nearly silent', cap: 'At idle or light menus, liquid metal transfers heat easily while the 120mm fan stays near 950 RPM.' },
+        60: { temp: '54°C', tSub: 'Steady & Cool', rpm: '1,250 RPM', rSub: 'Balanced dual-intake', db: '34 dB', dSub: 'Quiet room level', cap: 'During standard gameplay, the 120mm dual-intake fan keeps noise low around 34 dB.' },
+        100: { temp: '64°C', tSub: 'Cool & Safe', rpm: '1,550 RPM', rSub: 'Dual-intake airflow', db: '39 dB', dSub: 'Low Whisper', cap: 'At full load, liquid metal moves heat off the APU quickly enough that the 120mm dual-intake fan only needs to spin at roughly 1,550 RPM (39 dB).' }
+      },
+      ps4: {
+        20: { temp: '52°C', tSub: 'Warm Idle', rpm: '1,900 RPM', rSub: 'Single-sided fan', db: '38 dB', dSub: 'Noticeable hum', cap: 'Even in menus, the smaller single-sided fan and thermal paste run warmer than the PS5.' },
+        60: { temp: '71°C', tSub: 'Warm Load', rpm: '3,300 RPM', rSub: 'High single-fan spin', db: '51 dB', dSub: 'Audible fan rush', cap: 'In standard play, older or dried thermal paste pushes the single-sided fan past 3,300 RPM.' },
+        100: { temp: '80°C', tSub: 'High Heat / Throttling Risk', rpm: '4,400 RPM', rSub: 'Near max spin', db: '60 dB', dSub: 'Loud fan noise', cap: 'Under heavy load, standard thermal paste traps heat and forces the single-sided fan up toward 4,400 RPM (~60 dB).' }
+      }
+    };
+
+    function updateCoolingUI() {
+      const d = coolingData[simConsole][simLoad];
+      document.getElementById('stat-temp').textContent = d.temp;
+      document.getElementById('stat-temp-sub').textContent = d.tSub;
+      document.getElementById('stat-rpm').textContent = d.rpm;
+      document.getElementById('stat-rpm-sub').textContent = d.rSub;
+      document.getElementById('stat-db').textContent = d.db;
+      document.getElementById('stat-db-sub').textContent = d.dSub;
+      document.getElementById('cooling-caption').textContent = d.cap;
+
+      const loadNames = { 20: '20% Idle / Menu', 60: '60% Standard Play', 100: '100% Peak Load' };
+      document.getElementById('load-label').textContent = loadNames[simLoad];
+
+      const btnPs5 = document.getElementById('btn-sim-ps5');
+      const btnPs4 = document.getElementById('btn-sim-ps4');
+      if (simConsole === 'ps5') {
+        btnPs5.className = 'rounded-md bg-psblue px-3 py-1.5 text-white';
+        btnPs4.className = 'rounded-md px-3 py-1.5 text-slate-300 hover:text-white';
+      } else {
+        btnPs4.className = 'rounded-md bg-psblue px-3 py-1.5 text-white';
+        btnPs5.className = 'rounded-md px-3 py-1.5 text-slate-300 hover:text-white';
+      }
+
+      document.querySelectorAll('.load-btn').forEach((btn) => {
+        const val = Number(btn.getAttribute('data-load'));
+        if (val === simLoad) {
+          btn.className = 'load-btn rounded border border-pscyan bg-psblue/20 px-2.5 py-1 text-xs font-semibold text-white';
+        } else {
+          btn.className = 'load-btn rounded border border-slate-700 bg-surface px-2.5 py-1 text-xs text-slate-300 hover:border-pscyan';
+        }
+      });
+    }
+
+    document.getElementById('btn-sim-ps5').addEventListener('click', () => { simConsole = 'ps5'; updateCoolingUI(); });
+    document.getElementById('btn-sim-ps4').addEventListener('click', () => { simConsole = 'ps4'; updateCoolingUI(); });
+    document.querySelectorAll('.load-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { simLoad = Number(btn.getAttribute('data-load')); updateCoolingUI(); });
+    });
+    updateCoolingUI();
+
+    // 2. 10 GB Load Race
+    let raceTimer = null;
+    const totalGB = 10.0;
+    const ps4Speed = 0.1; // GB/s (100s)
+    const ps5Speed = 8.5; // GB/s (~1.18s)
+
+    function resetRace() {
+      if (raceTimer) {
+        clearInterval(raceTimer);
+        raceTimer = null;
+      }
+      document.getElementById('ps4-race-bar').style.width = '0%';
+      document.getElementById('ps5-race-bar').style.width = '0%';
+      document.getElementById('ps4-race-status').textContent = 'Ready • 0.0s • 0.0 / 10.0 GB';
+      document.getElementById('ps5-race-status').textContent = 'Ready • 0.0s • 0.0 / 10.0 GB';
+    }
+
+    document.getElementById('btn-start-race').addEventListener('click', () => {
+      resetRace();
+      const startTime = performance.now();
+      raceTimer = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        const ps4Loaded = Math.min(totalGB, elapsed * ps4Speed);
+        const ps5Loaded = Math.min(totalGB, elapsed * ps5Speed);
+        const ps4Pct = (ps4Loaded / totalGB) * 100;
+        const ps5Pct = (ps5Loaded / totalGB) * 100;
+
+        document.getElementById('ps4-race-bar').style.width = `${ps4Pct}%`;
+        document.getElementById('ps5-race-bar').style.width = `${ps5Pct}%`;
+
+        const ps5Done = ps5Loaded >= totalGB;
+        const ps5TimeText = ps5Done ? (totalGB / ps5Speed).toFixed(1) : elapsed.toFixed(1);
+        document.getElementById('ps5-race-status').textContent =
+          `${ps5Done ? 'Loaded!' : 'Loading...'} • ${ps5TimeText}s • ${ps5Loaded.toFixed(1)} / 10.0 GB`;
+
+        const ps4Done = ps4Loaded >= totalGB;
+        document.getElementById('ps4-race-status').textContent =
+          `${ps4Done ? 'Loaded!' : 'Loading...'} • ${elapsed.toFixed(1)}s • ${ps4Loaded.toFixed(1)} / 10.0 GB`;
+
+        if (ps4Done && ps5Done) {
+          clearInterval(raceTimer);
+          raceTimer = null;
+        }
+      }, 50);
+    });
+
+    document.getElementById('btn-reset-race').addEventListener('click', resetRace);
+
+    // 3. Scene Power Switcher
+    const btnScenic = document.getElementById('btn-scene-scenic');
+    const btnBattle = document.getElementById('btn-scene-battle');
+
+    btnScenic.addEventListener('click', () => {
+      btnScenic.className = 'rounded-md bg-psblue px-3 py-1.5 text-white';
+      btnBattle.className = 'rounded-md px-3 py-1.5 text-slate-300 hover:text-white';
+      document.getElementById('cpu-power-val').textContent = '28% Power • 3.15 GHz';
+      document.getElementById('gpu-power-val').textContent = '72% Power • 2.23 GHz';
+      document.getElementById('scene-caption').textContent =
+        'Rendering 4K scenery and ray-traced lighting puts most of the pressure on graphics, so SmartShift sends 72% of the shared power budget to hold the GPU at 2.23 GHz.';
+    });
+
+    btnBattle.addEventListener('click', () => {
+      btnBattle.className = 'rounded-md bg-psblue px-3 py-1.5 text-white';
+      btnScenic.className = 'rounded-md px-3 py-1.5 text-slate-300 hover:text-white';
+      document.getElementById('cpu-power-val').textContent = '54% Power • 3.50 GHz';
+      document.getElementById('gpu-power-val').textContent = '46% Power • 1.92 GHz';
+      document.getElementById('scene-caption').textContent =
+        'During a 100-enemy fight with heavy AI and physics math, SmartShift shifts extra power to the Zen 2 CPU up to 3.50 GHz while keeping total heat under the same cap.';
+    });
+
+    // 4. Comparison Filter
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white';
+        });
+        btn.className = 'filter-btn rounded-lg bg-psblue px-3 py-1.5 text-xs font-semibold text-white';
+
+        document.querySelectorAll('.comp-card').forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = (filter === 'all' || filter === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // 5. Pre / Post Visit Quiz
+    const quizData = [
+      {
+        q: '1. Why did Sony switch from thermal paste to liquid metal on the PS5, and how do they stop it from damaging the board?',
+        options: {
+          A: 'Liquid metal is cheaper to apply in factories, and a layer of standard paste underneath stops it from touching the board.',
+          B: 'Liquid metal transfers heat faster without drying out, and a sponge seal with a clamp keeps the conductive liquid from leaking.',
+          C: 'Liquid metal absorbs fan vibrations, and the copper heatsink acts as a magnet to hold it in place.',
+          D: 'Liquid metal lowers the power the APU needs, and coating the motherboard in rubber prevents short circuits.'
+        },
+        answer: 'B'
+      },
+      {
+        q: '2. What lets the PS5 load massive game worlds in roughly 1 to 2 seconds?',
+        options: {
+          A: 'Running two 5400 RPM hard drives together in RAID so both read data at the same time.',
+          B: 'Loading low-resolution textures first and downloading the 4K versions in the background over Wi-Fi.',
+          C: 'A 12-channel PCIe 4.0 SSD (5.5 GB/s) paired with a dedicated Kraken hardware decompression chip (8–9 GB/s).',
+          D: 'Storing the entire game permanently inside the 16 GB GDDR6 memory even when the console is unplugged.'
+        },
+        answer: 'C'
+      },
+      {
+        q: '3. How does AMD SmartShift stop the PS5 from overheating and dropping frames?',
+        options: {
+          A: 'It shifts unused power between the CPU and GPU in real time while holding total heat output under a fixed limit.',
+          B: 'It caps all games at 30 FPS whenever the room temperature goes above 25°C.',
+          C: 'It turns off half of the CPU cores automatically during 4K scenes to save battery and electricity.',
+          D: 'It pushes the cooling fan past its safe RPM limit whenever GPU usage hits 100%.'
+        },
+        answer: 'A'
+      },
+      {
+        q: '4. Which three PS4 hardware issues did these PS5 engineering changes directly solve?',
+        options: {
+          A: 'Short DualShock 4 battery life, cramped USB ports, and slow Wi-Fi download speeds.',
+          B: 'Loud fan noise, slow loading screens, and thermal throttling frame drops.',
+          C: 'Disc drive eject bugs, dim HDR output, and high rest-mode power draw.',
+          D: 'Overheating power bricks, noisy hard drive clicks, and low internal storage capacity.'
+        },
+        answer: 'B'
+      }
+    ];
+
+    let quizMode = 'pre';
+    const selections = { pre: {}, post: {} };
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions');
+      container.innerHTML = '';
+      const currentAnswers = selections[quizMode];
+
+      quizData.forEach((item, idx) => {
+        const qKey = `q${idx}`;
+        const chosen = currentAnswers[qKey];
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-800 bg-card p-5 space-y-3';
+
+        const title = document.createElement('h3');
+        title.className = 'font-semibold text-white';
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-2';
+
+        ['A', 'B', 'C', 'D'].forEach((letter) => {
+          const optBtn = document.createElement('button');
+          optBtn.type = 'button';
+          let style = 'w-full text-left rounded-lg border px-4 py-2.5 text-sm transition flex items-start gap-3 ';
+
+          if (chosen === letter) {
+            if (letter === item.answer) {
+              style += 'border-emerald-500 bg-emerald-950/50 text-white';
+            } else {
+              style += 'border-rose-500 bg-rose-950/50 text-white';
+            }
+          } else {
+            style += 'border-slate-800 bg-surface text-slate-300 hover:border-slate-600';
+          }
+
+          optBtn.className = style;
+          optBtn.innerHTML = `<span class="font-bold text-pscyan">${letter}</span><span>${item.options[letter]}</span>`;
+          optBtn.addEventListener('click', () => {
+            selections[quizMode][qKey] = letter;
+            renderQuiz();
+          });
+          list.appendChild(optBtn);
+        });
+
+        if (chosen) {
+          const fb = document.createElement('p');
+          fb.className = chosen === item.answer ? 'text-xs font-medium text-emerald-400' : 'text-xs font-medium text-rose-400';
+          fb.textContent = chosen === item.answer
+            ? `Correct (${item.answer}).`
+            : `Not quite — the correct answer is ${item.answer}.`;
+          list.appendChild(fb);
+        }
+
+        card.appendChild(list);
+        container.appendChild(card);
+      });
+
+      let correctCount = 0;
+      quizData.forEach((item, idx) => {
+        if (currentAnswers[`q${idx}`] === item.answer) correctCount += 1;
+      });
+      const pct = Math.round((correctCount / quizData.length) * 100);
+      document.getElementById('quiz-score-display').textContent = `${correctCount} / ${quizData.length} (${pct}%)`;
+      document.getElementById('quiz-mode-label').textContent = quizMode === 'pre' ? 'Pre-Visit Quiz' : 'Post-Visit Quiz';
+
+      const modePre = document.getElementById('mode-pre');
+      const modePost = document.getElementById('mode-post');
+      if (quizMode === 'pre') {
+        modePre.className = 'rounded-lg bg-psblue px-3 py-1.5 text-xs font-semibold text-white';
+        modePost.className = 'rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white';
+      } else {
+        modePost.className = 'rounded-lg bg-psblue px-3 py-1.5 text-xs font-semibold text-white';
+        modePre.className = 'rounded-lg border border-slate-700 bg-card px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white';
+      }
+    }
+
+    document.getElementById('mode-pre').addEventListener('click', () => { quizMode = 'pre'; renderQuiz(); });
+    document.getElementById('mode-post').addEventListener('click', () => { quizMode = 'post'; renderQuiz(); });
+    document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+      selections[quizMode] = {};
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
